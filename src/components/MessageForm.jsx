@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Button, Group, TextInput } from '@mantine/core'
 import { useForm } from '@mantine/form'
 import { useQueryClient } from '@tanstack/react-query'
+import { notifications } from '@mantine/notifications'
 import useAuth from '../store/auth.js'
 import { addMessage } from '../cache.js'
 import request from '../api.js'
@@ -24,7 +25,7 @@ export default function MessageForm({ channelId }) {
       addMessage(client, message)
       form.reset()
     } catch {
-      form.setFieldError('body', t('errors.network'))
+      notifications.show({ color: 'red', message: t('errors.network') })
     } finally {
       input.focus()
     }

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Anchor, Button, Paper, PasswordInput, Stack, Text, TextInput, Title } from '@mantine/core'
 import { hasLength, matchesField, useForm } from '@mantine/form'
 import { Link, useNavigate } from 'react-router-dom'
+import { notifications } from '@mantine/notifications'
 import request from '../api.js'
 import useAuth from '../store/auth.js'
 
@@ -27,10 +28,10 @@ export default function AuthForm({ signup = false }) {
     } catch (error) {
       if (error.status === 409) {
         form.setFieldError('username', t('errors.usernameTaken'))
+      } else if (error.status === 401) {
+        form.setFieldError('password', t('errors.credentials'))
       } else {
-        form.setFieldError('password', error.status === 401
-          ? t('errors.credentials')
-          : t('errors.network'))
+        notifications.show({ color: 'red', message: t('errors.network') })
       }
     }
   }

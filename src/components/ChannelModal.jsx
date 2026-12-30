@@ -2,21 +2,22 @@ import { useTranslation } from 'react-i18next'
 import { Button, Group, Modal, Text, TextInput } from '@mantine/core'
 import { hasLength, useForm } from '@mantine/form'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { notifications } from '@mantine/notifications'
 import request from '../api.js'
 import { removeChannel, saveChannel } from '../cache.js'
 import useUi from '../store/ui.js'
 import useAuth from '../store/auth.js'
 
 const actions = {
-  add: { title: 'channels.add', method: 'POST' },
-  rename: { title: 'channels.rename', method: 'PATCH' },
-  remove: { title: 'channels.remove', method: 'DELETE' },
+  add: { title: 'channels.add', method: 'POST', success: 'channels.added' },
+  rename: { title: 'channels.rename', method: 'PATCH', success: 'channels.renamed' },
+  remove: { title: 'channels.remove', method: 'DELETE', success: 'channels.removed' },
 }
 
 export default function ChannelModal({ channels, modal }) {
   const { t } = useTranslation()
   const { type, channelId } = modal
-  const { title, method } = actions[type]
+  const { title, method, success } = actions[type]
   const removing = type === 'remove'
   const channel = channels.find(({ id }) => id === channelId)
   const { closeModal, selectChannel } = useUi()
@@ -46,6 +47,7 @@ export default function ChannelModal({ channels, modal }) {
       if (removing) removeChannel(client, data)
       else saveChannel(client, data)
       if (type === 'add') selectChannel(data.id)
+      notifications.show({ color: 'green', message: t(success) })
       closeModal()
     },
   })
@@ -69,7 +71,6 @@ export default function ChannelModal({ channels, modal }) {
             {...form.getInputProps('name')}
           />
         )}
-        {mutation.isError && <Text c="red" role="alert">{t('errors.network')}</Text>}
         <Group justify="end" mt="md">
           <Button variant="default" onClick={closeModal} disabled={mutation.isPending}>
             {t('actions.cancel')}

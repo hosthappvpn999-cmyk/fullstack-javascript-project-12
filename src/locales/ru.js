@@ -23,6 +23,9 @@ export default {
       remove: 'Удалить канал',
       name: 'Имя канала',
       confirm: 'Уверены?',
+      added: 'Канал создан',
+      renamed: 'Канал переименован',
+      removed: 'Канал удалён',
     },
     actions: {
       send: 'Отправить',
