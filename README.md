@@ -2,28 +2,31 @@
 
 [![hexlet-check](https://github.com/hosthappvpn999-cmyk/fullstack-javascript-project-12/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/hosthappvpn999-cmyk/fullstack-javascript-project-12/actions)
 
-Напишите real-time приложение на React, используя AJAX, REST, websockets, React (с хуками) + Zustand + TanStack Query + @mantine/form
+[Открыть чат](https://fullstack-javascript-project-12-cu13.onrender.com)
 
 Учебный проект Хекслета: https://ru.hexlet.io/programs/fullstack-javascript
 Как это должно работать: https://files.hexlet.app/a/ose685
 
-
-## Стек
-
-- JavaScript
-
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+Node.js 24, npm и Make.
 
 ```bash
 git clone https://github.com/hosthappvpn999-cmyk/fullstack-javascript-project-12.git
 cd fullstack-javascript-project-12
+make install
 ```
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+Соберите клиент и запустите сервер:
+
+```bash
+make build
+make start
+```
+
+Откройте http://localhost:5001. Для разработки запустите `make start-frontend` во втором терминале и откройте http://localhost:5002.
 
 ---
 
