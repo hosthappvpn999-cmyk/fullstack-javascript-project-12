@@ -1,4 +1,5 @@
-import { Box, Button, Flex, Loader, Paper, Stack, Text, Title } from '@mantine/core'
+import { Box, Flex, Loader, Paper, Text } from '@mantine/core'
+import Channels from './Channels.jsx'
 import MessageForm from './MessageForm.jsx'
 import { useQuery } from '@tanstack/react-query'
 import request from '../api.js'
@@ -21,20 +22,14 @@ export default function Chat() {
   if (channels.isError || messages.isError) return <Text m="auto">Ошибка сети</Text>
   if (channels.isPending || messages.isPending) return <Loader m="auto" />
 
-  const current = channels.data.find((channel) => channel.id === channelId) ?? channels.data[0]
+  const current = channels.data.find((channel) => channel.id === channelId)
+    ?? channels.data.find((channel) => channel.name === 'general')
   const posts = messages.data.filter((message) => message.channelId === current.id)
 
   return (
     <Paper withBorder shadow="sm" w="100%" maw={1320} mx="auto">
       <Flex h="100%">
-        <Stack component="aside" bg="gray.0" w={{ base: '35%', sm: '24%' }} p="md" gap="xs" h="100%" style={{ overflowY: 'auto' }}>
-          <Title order={2} size="h4">Каналы</Title>
-          {channels.data.map((channel) => (
-            <Button key={channel.id} variant={channel.id === current.id ? 'filled' : 'subtle'} justify="start">
-              # {channel.name}
-            </Button>
-          ))}
-        </Stack>
+        <Channels channels={channels.data} currentId={current.id} />
         <Flex direction="column" flex={1} miw={0}>
           <Paper bg="gray.0" p="md" shadow="xs">
             <Text fw={700}># {current.name}</Text>
@@ -47,7 +42,7 @@ export default function Chat() {
               </Text>
             ))}
           </Box>
-          <MessageForm channelId={current.id} />
+          <MessageForm key={current.id} channelId={current.id} />
         </Flex>
       </Flex>
     </Paper>
