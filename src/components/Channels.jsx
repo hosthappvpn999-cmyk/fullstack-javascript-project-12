@@ -28,20 +28,20 @@ export default function Channels({ channels, currentId }) {
     <Stack
       component="aside"
       bg="gray.0"
-      w={{ base: '35%', sm: '24%' }}
+      w={{ base: '38%', sm: '24%' }}
       p={{ base: 'xs', sm: 'md' }}
       gap="xs"
       h="100%"
       style={{ overflowY: 'auto' }}
     >
-      <Group justify="space-between" wrap="nowrap" gap={2}>
+      <Group justify="space-between" gap={2}>
         <Title order={2} size="h4">{t('channels.title')}</Title>
         <ActionIcon variant="subtle" aria-label="+" size="lg" onClick={() => openModal('add')}>
           +
         </ActionIcon>
       </Group>
       {channels.map(({ id, name, removable }) => (
-        <Flex key={id} align="center">
+        <Flex key={id} align="center" style={{ flexShrink: 0 }}>
           <Button
             flex={1}
             miw={0}

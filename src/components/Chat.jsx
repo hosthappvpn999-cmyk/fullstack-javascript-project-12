@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { useEffect, useRef } from 'react'
 import { Box, Flex, Loader, Paper, Text } from '@mantine/core'
 import Channels from './Channels.jsx'
 import MessageForm from './MessageForm.jsx'
@@ -13,6 +14,23 @@ function useChatData(resource) {
     queryKey: [resource],
     queryFn: () => request(`/${resource}`, { token }),
   })
+}
+
+function Messages({ posts }) {
+  const list = useRef(null)
+  useEffect(() => {
+    list.current.scrollTop = list.current.scrollHeight
+  }, [posts.length])
+
+  return (
+    <Box ref={list} flex={1} p="md" style={{ overflowY: 'auto' }}>
+      {posts.map((post) => (
+        <Text key={post.id} style={{ overflowWrap: 'anywhere' }}>
+          <b>{post.username}</b>: {post.body}
+        </Text>
+      ))}
+    </Box>
+  )
 }
 
 export default function Chat() {
@@ -37,13 +55,7 @@ export default function Chat() {
             <Text fw={700}># {current.name}</Text>
             <Text size="sm" c="dimmed">{t('messages.count', { count: posts.length })}</Text>
           </Paper>
-          <Box flex={1} p="md" style={{ overflowY: 'auto' }}>
-            {posts.map((post) => (
-              <Text key={post.id} style={{ overflowWrap: 'anywhere' }}>
-                <b>{post.username}</b>: {post.body}
-              </Text>
-            ))}
-          </Box>
+          <Messages key={current.id} posts={posts} />
           <MessageForm key={current.id} channelId={current.id} />
         </Flex>
       </Flex>
