@@ -49,13 +49,13 @@ export default function Chat() {
     <Paper withBorder shadow="sm" w="100%" maw={1320} mx="auto">
       <Flex h="100%">
         <Channels channels={channels.data} currentId={current.id} />
-        <Flex direction="column" flex={1} miw={0}>
+        <Flex key={current.id} direction="column" flex={1} miw={0}>
           <Paper bg="gray.0" p="md" shadow="xs">
-            <Text fw={700}># {current.name}</Text>
+            <Text fw={700}>{current.name}</Text>
             <Text size="sm" c="dimmed">{t('messages.count', { count: posts.length })}</Text>
           </Paper>
-          <Messages key={current.id} posts={posts} />
-          <MessageForm key={current.id} channelId={current.id} />
+          <Messages posts={posts} />
+          <MessageForm channelId={current.id} />
         </Flex>
       </Flex>
     </Paper>
