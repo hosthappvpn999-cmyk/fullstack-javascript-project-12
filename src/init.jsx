@@ -9,6 +9,7 @@ import { I18nextProvider, initReactI18next } from 'react-i18next'
 import ru from './locales/ru.js'
 import App from './components/App.jsx'
 import { addMessage, removeChannel, saveChannel } from './cache.js'
+import useAuth from './store/auth.js'
 
 export default async function init(socket) {
   const i18n = i18next.createInstance()
@@ -18,9 +19,17 @@ export default async function init(socket) {
     color: 'red',
     message: i18n.t('errors.network'),
   })
+  const handleError = (error) => {
+    if (error.status === 401) {
+      useAuth.getState().logOut()
+      client.clear()
+      return
+    }
+    networkError()
+  }
   const client = new QueryClient({
-    queryCache: new QueryCache({ onError: networkError }),
-    defaultOptions: { queries: { retry: false }, mutations: { onError: networkError } },
+    queryCache: new QueryCache({ onError: handleError }),
+    defaultOptions: { queries: { retry: false }, mutations: { onError: handleError } },
   })
   socket.on('newMessage', (message) => addMessage(client, message))
   socket.on('newChannel', (channel) => saveChannel(client, channel))
