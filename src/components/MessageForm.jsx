@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Button, Group, TextInput } from '@mantine/core'
 import { useForm } from '@mantine/form'
 import { useQueryClient } from '@tanstack/react-query'
@@ -6,6 +7,7 @@ import { addMessage } from '../cache.js'
 import request from '../api.js'
 
 export default function MessageForm({ channelId }) {
+  const { t } = useTranslation()
   const { username, token } = useAuth((state) => state.user)
   const client = useQueryClient()
   const form = useForm({ initialValues: { body: '' } })
@@ -22,7 +24,7 @@ export default function MessageForm({ channelId }) {
       addMessage(client, message)
       form.reset()
     } catch {
-      form.setFieldError('body', 'Ошибка сети')
+      form.setFieldError('body', t('errors.network'))
     } finally {
       input.focus()
     }
@@ -34,14 +36,14 @@ export default function MessageForm({ channelId }) {
         name="body"
         flex={1}
         miw={0}
-        aria-label="Новое сообщение"
-        placeholder="Введите сообщение..."
+        aria-label={t('messages.input')}
+        placeholder={t('messages.placeholder')}
         autoFocus
         readOnly={form.submitting}
         {...form.getInputProps('body')}
       />
       <Button type="submit" loading={form.submitting} disabled={!form.values.body.trim()}>
-        Отправить
+        {t('actions.send')}
       </Button>
     </Group>
   )

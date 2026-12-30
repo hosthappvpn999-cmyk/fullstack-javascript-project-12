@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Box, Flex, Loader, Paper, Text } from '@mantine/core'
 import Channels from './Channels.jsx'
 import MessageForm from './MessageForm.jsx'
@@ -15,11 +16,12 @@ function useChatData(resource) {
 }
 
 export default function Chat() {
+  const { t } = useTranslation()
   const channels = useChatData('channels')
   const messages = useChatData('messages')
   const channelId = useUi((state) => state.channelId)
 
-  if (channels.isError || messages.isError) return <Text m="auto">Ошибка сети</Text>
+  if (channels.isError || messages.isError) return <Text m="auto">{t('errors.network')}</Text>
   if (channels.isPending || messages.isPending) return <Loader m="auto" />
 
   const current = channels.data.find((channel) => channel.id === channelId)
@@ -33,7 +35,7 @@ export default function Chat() {
         <Flex direction="column" flex={1} miw={0}>
           <Paper bg="gray.0" p="md" shadow="xs">
             <Text fw={700}># {current.name}</Text>
-            <Text size="sm" c="dimmed">{posts.length} сообщений</Text>
+            <Text size="sm" c="dimmed">{t('messages.count', { count: posts.length })}</Text>
           </Paper>
           <Box flex={1} p="md" style={{ overflowY: 'auto' }}>
             {posts.map((post) => (

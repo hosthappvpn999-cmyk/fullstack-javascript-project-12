@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Anchor, Button, Paper, PasswordInput, Stack, Text, TextInput, Title } from '@mantine/core'
 import { hasLength, matchesField, useForm } from '@mantine/form'
 import { Link, useNavigate } from 'react-router-dom'
@@ -5,14 +6,15 @@ import request from '../api.js'
 import useAuth from '../store/auth.js'
 
 export default function AuthForm({ signup = false }) {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const logIn = useAuth((state) => state.logIn)
   const form = useForm({
     initialValues: { username: '', password: '', confirmation: '' },
     validate: signup ? {
-      username: hasLength({ min: 3, max: 20 }, 'От 3 до 20 символов'),
-      password: hasLength({ min: 6 }, 'Не менее 6 символов'),
-      confirmation: matchesField('password', 'Пароли должны совпадать'),
+      username: hasLength({ min: 3, max: 20 }, t('errors.length')),
+      password: hasLength({ min: 6 }, t('errors.passwordLength')),
+      confirmation: matchesField('password', t('errors.mismatch')),
     } : {},
     transformValues: ({ username, password }) => ({ username, password }),
   })
@@ -24,11 +26,11 @@ export default function AuthForm({ signup = false }) {
       navigate('/')
     } catch (error) {
       if (error.status === 409) {
-        form.setFieldError('username', 'Такой пользователь уже существует')
+        form.setFieldError('username', t('errors.usernameTaken'))
       } else {
         form.setFieldError('password', error.status === 401
-          ? 'Неверные имя пользователя или пароль'
-          : 'Ошибка сети')
+          ? t('errors.credentials')
+          : t('errors.network'))
       }
     }
   }
@@ -37,9 +39,9 @@ export default function AuthForm({ signup = false }) {
     <Paper withBorder shadow="sm" p="xl" w="100%" maw={420} m="auto">
       <form onSubmit={form.onSubmit(submit)}>
         <Stack>
-          <Title order={1} ta="center">{signup ? 'Регистрация' : 'Войти'}</Title>
+          <Title order={1} ta="center">{signup ? t('auth.signup') : t('auth.login')}</Title>
           <TextInput
-            label={signup ? 'Имя пользователя' : 'Ваш ник'}
+            label={signup ? t('auth.username') : t('auth.nickname')}
             name="username"
             autoComplete="username"
             autoFocus
@@ -47,29 +49,31 @@ export default function AuthForm({ signup = false }) {
             {...form.getInputProps('username')}
           />
           <PasswordInput
-            label="Пароль"
+            label={t('auth.password')}
             name="password"
+            visibilityToggleButtonProps={{ 'aria-label': t('showPassword') }}
             autoComplete={signup ? 'new-password' : 'current-password'}
             required
             {...form.getInputProps('password')}
           />
           {signup && (
             <PasswordInput
-              label="Подтвердите пароль"
+              label={t('auth.confirmation')}
               name="confirmation"
+              visibilityToggleButtonProps={{ 'aria-label': t('showPassword') }}
               autoComplete="new-password"
               required
               {...form.getInputProps('confirmation')}
             />
           )}
           <Button type="submit" loading={form.submitting}>
-            {signup ? 'Зарегистрироваться' : 'Войти'}
+            {signup ? t('auth.register') : t('auth.login')}
           </Button>
         </Stack>
       </form>
       {!signup && (
         <Text ta="center" mt="lg" size="sm">
-          Нет аккаунта? <Anchor component={Link} to="/signup" size="sm">Регистрация</Anchor>
+          {t('auth.noAccount')} <Anchor component={Link} to="/signup" size="sm">{t('auth.signup')}</Anchor>
         </Text>
       )}
     </Paper>

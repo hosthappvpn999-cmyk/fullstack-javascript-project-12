@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Anchor, Button, Container, Flex, Group, Paper, Title } from '@mantine/core'
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
@@ -7,15 +8,17 @@ import AuthForm from './AuthForm.jsx'
 import Chat from './Chat.jsx'
 
 function NotFound() {
+  const { t } = useTranslation()
   return (
     <Flex direction="column" align="center" gap="sm" m="auto">
-      <Title order={1} size="h2">Страница не найдена</Title>
-      <Anchor component={Link} to="/">На главную страницу</Anchor>
+      <Title order={1} size="h2">{t('notFound')}</Title>
+      <Anchor component={Link} to="/">{t('home')}</Anchor>
     </Flex>
   )
 }
 
 export default function App() {
+  const { t } = useTranslation()
   const client = useQueryClient()
   const user = useAuth((state) => state.user)
   const logOut = useAuth((state) => state.logOut)
@@ -32,9 +35,9 @@ export default function App() {
         <Container size="xl">
           <Group justify="space-between">
             <Anchor component={Link} to="/" c="dark" size="xl" fw={600} underline="never">
-              Hexlet Chat
+              {t('brand')}
             </Anchor>
-            {user && <Button variant="outline" onClick={exit}>Выйти</Button>}
+            {user && <Button variant="outline" onClick={exit}>{t('logout')}</Button>}
           </Group>
         </Container>
       </Paper>

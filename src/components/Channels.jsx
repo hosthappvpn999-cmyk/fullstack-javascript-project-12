@@ -1,25 +1,28 @@
+import { useTranslation } from 'react-i18next'
 import { ActionIcon, Button, Flex, Group, Menu, Stack, Title } from '@mantine/core'
 import useUi from '../store/ui.js'
 import ChannelModal from './ChannelModal.jsx'
 
 function ChannelMenu({ id }) {
+  const { t } = useTranslation()
   const openModal = useUi((state) => state.openModal)
   return (
     <Menu position="bottom-start" withinPortal>
       <Menu.Target>
-        <ActionIcon variant="subtle" aria-label="Управление каналом" size="lg">
+        <ActionIcon variant="subtle" aria-label={t('channels.manage')} size="lg">
           ▾
         </ActionIcon>
       </Menu.Target>
       <Menu.Dropdown>
-        <Menu.Item onClick={() => openModal('remove', id)}>Удалить</Menu.Item>
-        <Menu.Item onClick={() => openModal('rename', id)}>Переименовать</Menu.Item>
+        <Menu.Item onClick={() => openModal('remove', id)}>{t('actions.remove')}</Menu.Item>
+        <Menu.Item onClick={() => openModal('rename', id)}>{t('actions.rename')}</Menu.Item>
       </Menu.Dropdown>
     </Menu>
   )
 }
 
 export default function Channels({ channels, currentId }) {
+  const { t } = useTranslation()
   const { selectChannel, modal, openModal } = useUi()
   return (
     <Stack
@@ -32,7 +35,7 @@ export default function Channels({ channels, currentId }) {
       style={{ overflowY: 'auto' }}
     >
       <Group justify="space-between" wrap="nowrap" gap={2}>
-        <Title order={2} size="h4">Каналы</Title>
+        <Title order={2} size="h4">{t('channels.title')}</Title>
         <ActionIcon variant="subtle" aria-label="+" size="lg" onClick={() => openModal('add')}>
           +
         </ActionIcon>
