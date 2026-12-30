@@ -6,6 +6,7 @@ export default async function request(path, { method = 'GET', body, token } = {}
   const response = await fetch(`/api/v1${path}`, {
     method,
     headers,
+    signal: AbortSignal.timeout(10000),
     body: JSON.stringify(body),
   })
   if (!response.ok) {

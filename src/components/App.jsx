@@ -1,5 +1,7 @@
 import { Anchor, Button, Container, Flex, Group, Paper, Title } from '@mantine/core'
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
+import { useQueryClient } from '@tanstack/react-query'
+import useUi from '../store/ui.js'
 import useAuth from '../store/auth.js'
 import Login from './Login.jsx'
 import Chat from './Chat.jsx'
@@ -14,8 +16,14 @@ function NotFound() {
 }
 
 export default function App() {
+  const client = useQueryClient()
   const user = useAuth((state) => state.user)
   const logOut = useAuth((state) => state.logOut)
+  const exit = () => {
+    logOut()
+    client.clear()
+    useUi.getState().selectChannel(null)
+  }
   const chat = user?.token ? <Chat /> : <Navigate to="/login" replace />
 
   return (
@@ -26,7 +34,7 @@ export default function App() {
             <Anchor component={Link} to="/" c="dark" size="xl" fw={600} underline="never">
               Hexlet Chat
             </Anchor>
-            {user && <Button variant="outline" onClick={logOut}>Выйти</Button>}
+            {user && <Button variant="outline" onClick={exit}>Выйти</Button>}
           </Group>
         </Container>
       </Paper>

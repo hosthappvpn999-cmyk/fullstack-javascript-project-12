@@ -1,11 +1,12 @@
-import { Box, Button, Flex, Group, Loader, Paper, Stack, Text, TextInput, Title } from '@mantine/core'
+import { Box, Button, Flex, Loader, Paper, Stack, Text, Title } from '@mantine/core'
+import MessageForm from './MessageForm.jsx'
 import { useQuery } from '@tanstack/react-query'
 import request from '../api.js'
 import useAuth from '../store/auth.js'
 import useUi from '../store/ui.js'
 
 function useChatData(resource) {
-  const token = useAuth((state) => state.user.token)
+  const token = useAuth((state) => state.user?.token)
   return useQuery({
     queryKey: [resource],
     queryFn: () => request(`/${resource}`, { token }),
@@ -46,10 +47,7 @@ export default function Chat() {
               </Text>
             ))}
           </Box>
-          <Group p="md">
-            <TextInput flex={1} aria-label="Новое сообщение" placeholder="Введите сообщение..." />
-            <Button>Отправить</Button>
-          </Group>
+          <MessageForm channelId={current.id} />
         </Flex>
       </Flex>
     </Paper>
