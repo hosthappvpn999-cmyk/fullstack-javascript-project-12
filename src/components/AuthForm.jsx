@@ -47,6 +47,7 @@ export default function AuthForm({ signup = false }) {
             autoComplete="username"
             autoFocus
             required
+            withAsterisk={false}
             {...form.getInputProps('username')}
           />
           <PasswordInput
@@ -55,6 +56,7 @@ export default function AuthForm({ signup = false }) {
             visibilityToggleButtonProps={{ 'aria-label': t('showPassword') }}
             autoComplete={signup ? 'new-password' : 'current-password'}
             required
+            withAsterisk={false}
             {...form.getInputProps('password')}
           />
           {signup && (
@@ -64,6 +66,7 @@ export default function AuthForm({ signup = false }) {
               visibilityToggleButtonProps={{ 'aria-label': t('showPassword') }}
               autoComplete="new-password"
               required
+              withAsterisk={false}
               {...form.getInputProps('confirmation')}
             />
           )}
