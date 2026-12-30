@@ -3,7 +3,7 @@ import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import useUi from '../store/ui.js'
 import useAuth from '../store/auth.js'
-import Login from './Login.jsx'
+import AuthForm from './AuthForm.jsx'
 import Chat from './Chat.jsx'
 
 function NotFound() {
@@ -41,7 +41,8 @@ export default function App() {
       <Flex component="main" flex={1} mih={0} p="md">
         <Routes>
           <Route path="/" element={chat} />
-          <Route path="/login" element={<Login />} />
+          <Route path="/login" element={<AuthForm key="login" />} />
+          <Route path="/signup" element={<AuthForm key="signup" signup />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Flex>
