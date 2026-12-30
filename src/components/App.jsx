@@ -1,10 +1,11 @@
-import { Anchor, Box, Container, Flex, Paper, Title } from '@mantine/core'
-import { Link, Route, Routes } from 'react-router-dom'
+import { Anchor, Button, Container, Flex, Group, Paper, Title } from '@mantine/core'
+import { Link, Navigate, Route, Routes } from 'react-router-dom'
+import useAuth from '../store/auth.js'
 import Login from './Login.jsx'
 
 function NotFound() {
   return (
-    <Flex direction="column" align="center" gap="sm">
+    <Flex direction="column" align="center" gap="sm" m="auto">
       <Title order={1} size="h2">Страница не найдена</Title>
       <Anchor component={Link} to="/">На главную страницу</Anchor>
     </Flex>
@@ -12,22 +13,29 @@ function NotFound() {
 }
 
 export default function App() {
+  const user = useAuth((state) => state.user)
+  const logOut = useAuth((state) => state.logOut)
+  const chat = user?.token ? <Title order={1}>Чат</Title> : <Navigate to="/login" replace />
+
   return (
     <Flex direction="column" h="100dvh" bg="gray.0">
       <Paper component="header" radius={0} shadow="sm" py="sm">
         <Container size="xl">
-          <Anchor component={Link} to="/" c="dark" size="xl" fw={600} underline="never">
-            Hexlet Chat
-          </Anchor>
+          <Group justify="space-between">
+            <Anchor component={Link} to="/" c="dark" size="xl" fw={600} underline="never">
+              Hexlet Chat
+            </Anchor>
+            {user && <Button variant="outline" onClick={logOut}>Выйти</Button>}
+          </Group>
         </Container>
       </Paper>
-      <Box component="main" flex={1} mih={0} display="grid" p="md">
+      <Flex component="main" flex={1} mih={0} p="md">
         <Routes>
-          <Route path="/" element={<Title order={1}>Чат</Title>} />
+          <Route path="/" element={chat} />
           <Route path="/login" element={<Login />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </Box>
+      </Flex>
     </Flex>
   )
 }
