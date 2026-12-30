@@ -6,6 +6,7 @@ import { notifications } from '@mantine/notifications'
 import useAuth from '../store/auth.js'
 import { addMessage } from '../cache.js'
 import request from '../api.js'
+import filter from '../filter.js'
 
 export default function MessageForm({ channelId }) {
   const { t } = useTranslation()
@@ -20,12 +21,13 @@ export default function MessageForm({ channelId }) {
       const message = await request('/messages', {
         method: 'POST',
         token,
-        body: { body, channelId, username },
+        body: { body: filter(body), channelId, username },
       })
       addMessage(client, message)
       form.reset()
-    } catch {
-      notifications.show({ color: 'red', message: t('errors.network') })
+    } catch (error) {
+      if (error.status === 401) useAuth.getState().logOut()
+      else notifications.show({ color: 'red', message: t('errors.network') })
     } finally {
       input.focus()
     }

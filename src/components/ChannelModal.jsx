@@ -4,6 +4,7 @@ import { hasLength, useForm } from '@mantine/form'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { notifications } from '@mantine/notifications'
 import request from '../api.js'
+import filter from '../filter.js'
 import { removeChannel, saveChannel } from '../cache.js'
 import useUi from '../store/ui.js'
 import useAuth from '../store/auth.js'
@@ -29,7 +30,7 @@ export default function ChannelModal({ channels, modal }) {
     validate: {
       name: (value) => {
         if (removing) return null
-        const name = value.trim()
+        const name = filter(value.trim())
         const error = hasLength({ min: 3, max: 20 }, t('errors.length'))(name)
         if (error) return error
         const taken = channels.some((item) => item.id !== channelId && item.name === name)
@@ -41,7 +42,7 @@ export default function ChannelModal({ channels, modal }) {
     mutationFn: ({ name }) => request(type === 'add' ? '/channels' : `/channels/${channelId}`, {
       token,
       method,
-      body: removing ? undefined : { name: name.trim() },
+      body: removing ? undefined : { name: filter(name.trim()) },
     }),
     onSuccess: (data) => {
       if (removing) removeChannel(client, data)
