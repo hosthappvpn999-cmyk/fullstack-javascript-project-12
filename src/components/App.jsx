@@ -2,6 +2,7 @@ import { Anchor, Button, Container, Flex, Group, Paper, Title } from '@mantine/c
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import useAuth from '../store/auth.js'
 import Login from './Login.jsx'
+import Chat from './Chat.jsx'
 
 function NotFound() {
   return (
@@ -15,7 +16,7 @@ function NotFound() {
 export default function App() {
   const user = useAuth((state) => state.user)
   const logOut = useAuth((state) => state.logOut)
-  const chat = user?.token ? <Title order={1}>Чат</Title> : <Navigate to="/login" replace />
+  const chat = user?.token ? <Chat /> : <Navigate to="/login" replace />
 
   return (
     <Flex direction="column" h="100dvh" bg="gray.0">
