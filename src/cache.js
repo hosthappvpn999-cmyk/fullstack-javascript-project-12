@@ -1,5 +1,3 @@
-import useUi from './store/ui.js'
-
 export const addMessage = (client, message) => {
   client.setQueryData(['messages'], (messages = []) => {
     if (messages.some(({ id }) => id === message.id)) return messages
@@ -14,8 +12,8 @@ export const saveChannel = (client, channel) => {
   })
 }
 
-export const removeChannel = (client, { id }) => {
+export const removeChannel = (client, { id }, resetChannel) => {
   client.setQueryData(['channels'], (channels) => channels?.filter((item) => item.id !== id))
   client.setQueryData(['messages'], (messages) => messages?.filter((post) => post.channelId !== id))
-  useUi.getState().removeChannel(id)
+  resetChannel(id)
 }

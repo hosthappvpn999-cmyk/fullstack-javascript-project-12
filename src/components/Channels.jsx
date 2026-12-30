@@ -1,6 +1,6 @@
+import { useUi } from '../store/index.js'
 import { useTranslation } from 'react-i18next'
 import { ActionIcon, Button, Flex, Group, Menu, Stack, Title } from '@mantine/core'
-import useUi from '../store/ui.js'
 import ChannelModal from './ChannelModal.jsx'
 
 function ChannelMenu({ id }) {

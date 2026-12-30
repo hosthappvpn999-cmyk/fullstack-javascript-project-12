@@ -43,7 +43,7 @@ export default {
       count_other: '{{count}} сообщения',
     },
     errors: {
-      network: 'Ошибка сети',
+      network: 'Ошибка соединения',
       credentials: 'Неверные имя пользователя или пароль',
       usernameTaken: 'Такой пользователь уже существует',
       length: 'От 3 до 20 символов',

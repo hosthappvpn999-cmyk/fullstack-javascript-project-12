@@ -1,3 +1,4 @@
+import { useAuth, useUi } from '../store/index.js'
 import { useTranslation } from 'react-i18next'
 import { useEffect, useRef } from 'react'
 import { Box, Flex, Loader, Paper, Text } from '@mantine/core'
@@ -5,8 +6,6 @@ import Channels from './Channels.jsx'
 import MessageForm from './MessageForm.jsx'
 import { useQuery } from '@tanstack/react-query'
 import request from '../api.js'
-import useAuth from '../store/auth.js'
-import useUi from '../store/ui.js'
 
 function useChatData(resource) {
   const token = useAuth((state) => state.user?.token)

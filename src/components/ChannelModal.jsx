@@ -1,13 +1,11 @@
+import { useAuth, useUi, useNotify } from '../store/index.js'
 import { useTranslation } from 'react-i18next'
 import { Button, Group, Modal, Text, TextInput } from '@mantine/core'
 import { hasLength, useForm } from '@mantine/form'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { notifications } from '@mantine/notifications'
 import request from '../api.js'
 import filter from '../filter.js'
 import { removeChannel, saveChannel } from '../cache.js'
-import useUi from '../store/ui.js'
-import useAuth from '../store/auth.js'
 
 const actions = {
   add: { title: 'channels.add', method: 'POST', success: 'channels.added' },
@@ -17,11 +15,12 @@ const actions = {
 
 export default function ChannelModal({ channels, modal }) {
   const { t } = useTranslation()
+  const notify = useNotify()
   const { type, channelId } = modal
   const { title, method, success } = actions[type]
   const removing = type === 'remove'
   const channel = channels.find(({ id }) => id === channelId)
-  const { closeModal, selectChannel } = useUi()
+  const { closeModal, selectChannel, removeChannel: resetChannel } = useUi()
   const token = useAuth((state) => state.user.token)
   const client = useQueryClient()
 
@@ -45,10 +44,10 @@ export default function ChannelModal({ channels, modal }) {
       body: removing ? undefined : { name: filter(name.trim()) },
     }),
     onSuccess: (data) => {
-      if (removing) removeChannel(client, data)
+      if (removing) removeChannel(client, data, resetChannel)
       else saveChannel(client, data)
       if (type === 'add') selectChannel(data.id)
-      notifications.show({ color: 'green', message: t(success) })
+      notify(t(success), 'green')
       closeModal()
     },
   })

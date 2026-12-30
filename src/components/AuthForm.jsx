@@ -1,13 +1,13 @@
+import { useAuth, useNotify } from '../store/index.js'
 import { useTranslation } from 'react-i18next'
 import { Anchor, Button, Paper, PasswordInput, Stack, Text, TextInput, Title } from '@mantine/core'
 import { hasLength, matchesField, useForm } from '@mantine/form'
 import { Link, useNavigate } from 'react-router-dom'
-import { notifications } from '@mantine/notifications'
 import request from '../api.js'
-import useAuth from '../store/auth.js'
 
 export default function AuthForm({ signup = false }) {
   const { t } = useTranslation()
+  const notify = useNotify()
   const navigate = useNavigate()
   const logIn = useAuth((state) => state.logIn)
   const form = useForm({
@@ -31,7 +31,7 @@ export default function AuthForm({ signup = false }) {
       } else if (error.status === 401) {
         form.setFieldError('password', t('errors.credentials'))
       } else {
-        notifications.show({ color: 'red', message: t('errors.network') })
+        notify(t('errors.network'), 'red')
       }
     }
   }
